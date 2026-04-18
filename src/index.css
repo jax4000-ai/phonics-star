@@ -1,0 +1,329 @@
+/* ── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --purple: #9B5DE5;
+  --blue:   #00BBF9;
+  --green:  #43C765;
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(145deg, #9B5DE5 0%, #00BBF9 100%);
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  padding: 12px 12px 24px;
+}
+
+/* ── App shell ──────────────────────────────────────────── */
+.app {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  padding: 2px 4px;
+}
+.logo { font-size: 1.05rem; font-weight: 800; }
+.prog { font-size: 0.9rem;  opacity: 0.85; }
+
+/* ── Card ───────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: 32px;
+  padding: 28px 20px 36px;
+  box-shadow: 0 14px 52px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  flex: 1;
+}
+
+/* ── Emoji ──────────────────────────────────────────────── */
+.emoji {
+  font-size: 5.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.1));
+  user-select: none;
+}
+.bounce { animation: bounce 1.2s ease infinite; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-16px); }
+}
+
+/* ── Chunk boxes ────────────────────────────────────────── */
+.chunks {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.chunk {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  border-radius: 20px;
+  border: 4px solid var(--c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka One', cursive;
+  font-size: 2.2rem;
+  color: var(--c);
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+  user-select: none;
+}
+
+.chunk.active {
+  background: var(--c);
+  color: #fff;
+  transform: scale(1.12);
+  animation: pulse 1.4s ease infinite;
+}
+
+.chunk.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  animation: pop 0.4s ease;
+}
+
+.chunk.revealed {
+  background: var(--c);
+  border-color: var(--c);
+  color: #fff;
+  animation: pop 0.4s ease;
+}
+
+.tick {
+  position: absolute;
+  top: -9px; right: -9px;
+  background: var(--green);
+  color: #fff;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0   color-mix(in srgb, var(--c) 50%, transparent); }
+  70%  { box-shadow: 0 0 0 14px transparent; }
+  100% { box-shadow: 0 0 0 0   transparent; }
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.75); }
+  60%  { transform: scale(1.2);  }
+  100% { transform: scale(1);    }
+}
+
+/* ── Stage (phase content) ──────────────────────────────── */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: center;
+}
+
+.big-word {
+  font-family: 'Fredoka One', cursive;
+  font-size: 3.8rem;
+  color: var(--purple);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  animation: fadeInUp 0.4s ease;
+}
+
+.hint {
+  font-size: 1.15rem;
+  color: #555;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+.btn {
+  border: none;
+  border-radius: 50px;
+  padding: 14px 36px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn:active { transform: scale(0.95); box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+
+.go-btn {
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  color: #fff;
+}
+.next-btn {
+  background: linear-gradient(135deg, var(--blue), var(--green));
+  color: #fff;
+}
+
+/* ── Listening indicator ────────────────────────────────── */
+.listen-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #bbb;
+  transition: color 0.3s;
+}
+.listen-indicator.lit { color: var(--purple); }
+
+.mic-icon { font-size: 2.6rem; }
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 36px;
+}
+.bar {
+  width: 8px;
+  border-radius: 4px;
+  background: #ddd;
+  height: 10px;
+  transition: background 0.3s;
+}
+.listen-indicator.lit .bar {
+  background: var(--purple);
+  animation: soundbar 0.7s ease-in-out infinite alternate;
+}
+@keyframes soundbar {
+  from { height: 6px;  }
+  to   { height: 34px; }
+}
+
+/* ── Replay button ──────────────────────────────────────── */
+.replay {
+  background: none;
+  border: 2px solid #ddd;
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  color: #888;
+  transition: border-color 0.2s, color 0.2s;
+}
+.replay:hover { border-color: var(--purple); color: var(--purple); }
+
+.heard {
+  font-size: 0.9rem;
+  color: #aaa;
+  font-style: italic;
+}
+
+/* ── Reveal phase ───────────────────────────────────────── */
+.reveal-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 2.6rem;
+}
+
+.rch {
+  animation: slideDown 0.4s ease both;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0);     }
+}
+
+.rarrow { color: #ccc; font-size: 2rem; }
+.rfull  {
+  color: var(--purple);
+  font-size: 3.2rem;
+  animation: pop 0.5s ease 0.55s both;
+}
+
+/* ── Celebrate ──────────────────────────────────────────── */
+.celebrate {
+  font-family: 'Fredoka One', cursive;
+  font-size: 4.5rem;
+  background: linear-gradient(135deg, #FF6B6B, var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: wiggle 0.55s ease infinite alternate;
+}
+@keyframes wiggle {
+  from { transform: scale(1)    rotate(-3deg); }
+  to   { transform: scale(1.06) rotate(3deg);  }
+}
+.celebrate-hint { color: var(--purple) !important; }
+
+/* ── Progress dots ──────────────────────────────────────── */
+.dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 2px 0 4px;
+}
+.dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition: all 0.3s;
+}
+.dot-cur  { background: #fff;             transform: scale(1.35); }
+.dot-past { background: var(--green); }
+
+/* ── Confetti ───────────────────────────────────────────── */
+.confetti-wrap {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  overflow: hidden;
+}
+.cp {
+  position: absolute;
+  top: -20px;
+  border-radius: 3px;
+  animation: fall 2.4s ease-in both;
+}
+@keyframes fall {
+  0%   { transform: translateY(0)      rotate(0deg);   opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateY(106vh)  rotate(720deg); opacity: 0; }
+}
+
+/* ── Utilities ──────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
